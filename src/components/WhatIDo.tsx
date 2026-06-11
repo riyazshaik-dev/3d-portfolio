@@ -87,20 +87,22 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>AI & AUTOMATION</h3>
-              <h4>Workflow Intelligence for Organizations</h4>
+              <h3>FULL STACK WEB</h3>
+              <h4>Building Responsive Web Applications</h4>
               <p>
-                AI specialist helping organizations automate workflows—internal ops
-                and customer-facing—so teams ship faster with less manual work.
+                Designing and developing full-stack web applications with modern frontend 
+                frameworks and robust backend APIs. Expertise in building RESTful APIs, 
+                implementing authentication, and creating responsive, user-focused interfaces.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">LLMs &amp; agents</div>
-                <div className="what-tags">Workflow design</div>
-                <div className="what-tags">RAG &amp; retrieval</div>
-                <div className="what-tags">Evals &amp; guardrails</div>
-                <div className="what-tags">Integrations</div>
-                <div className="what-tags">Product strategy</div>
+                <div className="what-tags">React.js</div>
+                <div className="what-tags">HTML5 & CSS3</div>
+                <div className="what-tags">Bootstrap</div>
+                <div className="what-tags">Flask & Django</div>
+                <div className="what-tags">REST APIs</div>
+                <div className="what-tags">JWT Authentication</div>
+                <div className="what-tags">Responsive Design</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -124,21 +126,22 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>BUILD &amp; SCALE</h3>
-              <h4>Shipping AI in Production</h4>
+              <h3>CLOUD & DEVOPS</h3>
+              <h4>Deploying at Scale with AWS & Modern Tools</h4>
               <p>
-                I build the systems behind it: APIs, data, voice/real-time, and
-                full-stack products—production-ready, not slide decks.
+                Building and deploying scalable cloud infrastructure on AWS. Experience with CI/CD 
+                pipelines, containerization, and optimizing cloud resources for cost-efficiency and 
+                performance. Production-ready deployments on Render and Railway.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Python</div>
-                <div className="what-tags">REST &amp; real-time APIs</div>
-                <div className="what-tags">PostgreSQL</div>
-                <div className="what-tags">MongoDB</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Cloud &amp; infra</div>
+                <div className="what-tags">AWS EC2</div>
+                <div className="what-tags">AWS S3 & VPC</div>
+                <div className="what-tags">AWS CodePipeline</div>
+                <div className="what-tags">Docker</div>
+                <div className="what-tags">CI/CD Pipelines</div>
+                <div className="what-tags">Git & GitHub</div>
+                <div className="what-tags">Render & Railway</div>
               </div>
               <div className="what-arrow"></div>
             </div>

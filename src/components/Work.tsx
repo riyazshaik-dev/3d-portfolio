@@ -5,32 +5,28 @@ import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "CallHQ",
-    category: "Voice AI Calling Platform",
-    tools: "Voice AI, Calling Automation, CRM Integrations",
-    image: "/images/callhq.png",
-    link: "https://callhq.ai",
+    title: "Smart Job Portal",
+    category: "Full-Stack Job Portal Platform",
+    tools: "Flask, Python, SQLite, HTML, CSS, JavaScript, Bootstrap, Render",
+    image: "/images/smart-job-portal.png",
+    link: "https://smart-job-portal-kg5p.onrender.com",
+    github: "https://github.com/riyazshaik-dev/Smart-Job-Portal",
   },
   {
-    title: "Whatsapp Automation",
-    category: "WABA Application",
-    tools: "WhatsApp Business API, Workflow Automation, Notifications",
-    image: "/images/whatsapp.png",
-    link: "https://whatsapp.callhq.ai",
+    title: "Predictive Healthcare System",
+    category: "Machine Learning Classification Model",
+    tools: "Python, Scikit-learn, Pandas, Machine Learning, Data Analysis",
+    image: "/images/healthcare-system.png",
+    link: "https://github.com/riyazshaik-dev",
+    github: "https://github.com/riyazshaik-dev",
   },
   {
-    title: "Broki",
-    category: "Real Estate Platform for FnB Industry",
-    tools: "Property Discovery, Lead Management, Marketplace Workflows",
-    image: "/images/broki.png",
-    link: "https://broki.in",
-  },
-  {
-    title: "Orrdr.com",
-    category: "Ecommerce Platform and Mobile App",
-    tools: "Ecommerce, Mobile Experience, Order Management",
-    image: "/images/orrdr.png",
-    link: "https://orrdr.com",
+    title: "Weather Forecast Web App",
+    category: "Real-Time Weather Application",
+    tools: "JavaScript, REST API, HTML, CSS, Responsive Design",
+    image: "/images/weather-app.png",
+    link: "#",
+    github: "https://github.com/riyazshaik-dev",
   },
 ];
 
@@ -107,8 +103,16 @@ const Work = () => {
                           {project.category}
                         </p>
                         <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
+                          <span className="tools-label">Tools & Technologies</span>
                           <p>{project.tools}</p>
+                        </div>
+                        <div className="carousel-links">
+                          <a href={project.link} target="_blank" rel="noopener noreferrer">
+                            View Project →
+                          </a>
+                          <a href={project.github} target="_blank" rel="noopener noreferrer">
+                            GitHub →
+                          </a>
                         </div>
                       </div>
                     </div>

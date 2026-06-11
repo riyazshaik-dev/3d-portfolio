@@ -15,58 +15,63 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Co-Founder</h4>
-                <h5>CallHQ.ai</h5>
+                <h4>Full Stack Development Intern</h4>
+                <h5>Scholar Mind</h5>
               </div>
-              <h3>NOW</h3>
+              <h3>Dec 2025 – Mar 2026</h3>
             </div>
             <p>
-              Building CallHQ.ai, a voice AI platform for
-              automating customer calls, support, and conversions.
+              Engineered 3+ full-stack web applications using Flask and JavaScript. 
+              Designed and deployed RESTful APIs for seamless data exchange. Developed Smart Job Portal 
+              with secure JWT authentication and role-based access control. Built fully responsive UI 
+              components using Bootstrap and custom CSS. Debugged and resolved 15+ issues to improve 
+              overall reliability and performance.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Adobe</h4>
-                <h5>6+ years · Noida</h5>
+                <h4>AWS DevOps Intern</h4>
+                <h5>REAHAPP Software Solutions</h5>
               </div>
-              <h3>2017–24</h3>
+              <h3>Apr 2025 – Jun 2025</h3>
             </div>
             <p>
-              Senior Lead Software Engineer (Feb 2024 – May 2024). Lead Software
-              Engineer (Feb 2021 – Feb 2024). Software Engineer II (Dec 2017 –
-              Feb 2021): internationalization, globalization, and localization for
-              Adobe Technical Communication Suite; functional and linguistic testing
-              strategy; in-house tooling; collaboration with product and engineering
-              for high-quality localized releases.
+              Provisioned and managed scalable cloud infrastructure on AWS (EC2, S3, VPC). 
+              Built end-to-end CI/CD pipelines using AWS CodePipeline, reducing deployment time by ~40%. 
+              Monitored application health and performance using CloudWatch dashboards and alarms. 
+              Optimized cloud resource utilization by right-sizing EC2 instances and configuring S3 lifecycle policies.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Consultant</h4>
-                <h5>Genpact Headstrong </h5>
+                <h4>Forensic Technology & Data Analysis Virtual Intern</h4>
+                <h5>Deloitte</h5>
               </div>
-              <h3>2016–17</h3>
+              <h3>Jun 2024 – Aug 2024</h3>
             </div>
             <p>
-              Sep 2016 – Nov 2017. Developed and maintained WCF services consumed
-              by the UI; deployment support across environments; NUnit tests and
-              coverage; bug fixes from QA and users; database work.
+              Analyzed large-scale datasets using Excel and Tableau to surface patterns and deliver 
+              actionable insights. Designed and published interactive Tableau dashboards to visualize 
+              complex forensic data, enabling faster decision-making by non-technical stakeholders. 
+              Performed end-to-end data quality operations including classification, validation, and cleaning.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Sf Engineer</h4>
-                <h5>Infogain</h5>
+                <h4>Education</h4>
+                <h5>BCA · CGPA: 7.6/10</h5>
               </div>
-              <h3>2013-16</h3>
+              <h3>Expected 2026</h3>
             </div>
             <p>
-              Software engineering across enterprise projects, contributing to
-              design, development, and delivery of business applications.
+              Bachelor of Computer Applications from National Degree College, Nandyal • 
+              Rayalaseema University, Kurnool. 
+              Certifications: Oracle Cloud Infrastructure – AI Foundations Associate (2024), 
+              Oracle Cloud Foundations Associate (2024), AWS DevOps Internship Certificate (2025), 
+              Full Stack Web Development (2026).
             </p>
           </div>
         </div>

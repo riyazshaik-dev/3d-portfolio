@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
-
 import Marquee from "react-fast-marquee";
 
 const Loading = ({ percent }: { percent: number }) => {
@@ -15,23 +14,26 @@ const Loading = ({ percent }: { percent: number }) => {
       setLoaded(true);
       setTimeout(() => {
         setIsLoaded(true);
-      }, 1000);
-    }, 600);
+      }, 800);
+    }, 400);
   }
 
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
+    if (isLoaded) {
+      import("./utils/initialFX").then((module) => {
         setClicked(true);
         setTimeout(() => {
           if (module.initialFX) {
             module.initialFX();
           }
           setIsLoading(false);
-        }, 900);
-      }
-    });
-  }, [isLoaded]);
+        }, 600);
+      }).catch((error) => {
+        console.error("Failed to load initialFX:", error);
+        setIsLoading(false);
+      });
+    }
+  }, [isLoaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;
@@ -46,12 +48,12 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
-          AM
+          RB
         </a>
-        <div className={`loaderGame ${clicked && "loader-out"}`}>
+        <div className={`loaderGame ${clicked ? "loader-out" : ""}`}>
           <div className="loaderGame-container">
             <div className="loaderGame-in">
-              {[...Array(27)].map((_, index) => (
+              {[...Array(24)].map((_, index) => (
                 <div className="loaderGame-line" key={index}></div>
               ))}
             </div>
@@ -62,16 +64,19 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> Full Stack Developer</span> <span>Software Engineer</span>
-            <span> Full Stack Developer</span> <span>Software Engineer</span>
+            <span> Full Stack Developer</span>
+            <span> AWS Cloud Expert</span>
+            <span> React Developer</span>
+            <span> Flask Developer</span>
+            <span> Full Stack Developer</span>
           </Marquee>
         </div>
         <div
-          className={`loading-wrap ${clicked && "loading-clicked"}`}
+          className={`loading-wrap ${clicked ? "loading-clicked" : ""}`}
           onMouseMove={(e) => handleMouseMove(e)}
         >
           <div className="loading-hover"></div>
-          <div className={`loading-button ${loaded && "loading-complete"}`}>
+          <div className={`loading-button ${loaded ? "loading-complete" : ""}`}>
             <div className="loading-container">
               <div className="loading-content">
                 <div className="loading-content-in">
@@ -92,44 +97,52 @@ const Loading = ({ percent }: { percent: number }) => {
 
 export default Loading;
 
-export const setProgress = (setLoading: (value: number) => void) => {
-  let percent: number = 0;
+interface ProgressReturn {
+  loaded: () => Promise<number>;
+  percent: number;
+  clear: () => void;
+}
 
-  let interval = setInterval(() => {
+export const setProgress = (setLoading: (value: number) => void): ProgressReturn => {
+  let percent: number = 0;
+  let interval: ReturnType<typeof setInterval> | null = null;
+
+  interval = setInterval(() => {
     if (percent <= 50) {
-      let rand = Math.round(Math.random() * 5);
-      percent = percent + rand;
+      const rand = Math.round(Math.random() * 4);
+      percent = Math.min(percent + rand, 100);
       setLoading(percent);
     } else {
-      clearInterval(interval);
+      if (interval) clearInterval(interval);
       interval = setInterval(() => {
-        percent = percent + Math.round(Math.random());
+        percent = Math.min(percent + Math.round(Math.random()), 100);
         setLoading(percent);
-        if (percent > 91) {
-          clearInterval(interval);
+        if (percent > 89) {
+          if (interval) clearInterval(interval);
         }
-      }, 2000);
+      }, 1500);
     }
   }, 100);
 
-  function clear() {
-    clearInterval(interval);
+  const clear = (): void => {
+    if (interval) clearInterval(interval);
     setLoading(100);
-  }
+  };
 
-  function loaded() {
+  const loaded = (): Promise<number> => {
     return new Promise<number>((resolve) => {
-      clearInterval(interval);
+      if (interval) clearInterval(interval);
       interval = setInterval(() => {
         if (percent < 100) {
           percent++;
           setLoading(percent);
         } else {
+          if (interval) clearInterval(interval);
           resolve(percent);
-          clearInterval(interval);
         }
-      }, 2);
+      }, 1);
     });
-  }
+  };
+
   return { loaded, percent, clear };
 };

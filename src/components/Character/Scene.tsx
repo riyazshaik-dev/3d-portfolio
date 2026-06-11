@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
@@ -19,7 +19,6 @@ const Scene = () => {
   const sceneRef = useRef(new THREE.Scene());
   const { setLoading } = useLoading();
 
-  const [character, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
     if (canvasDiv.current) {
       let rect = canvasDiv.current.getBoundingClientRect();
@@ -27,14 +26,18 @@ const Scene = () => {
       const aspect = container.width / container.height;
       const scene = sceneRef.current;
 
+      // Optimized renderer settings for better performance
       const renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
+        antialias: false,
+        powerPreference: "high-performance",
       });
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      const pixelRatio = Math.min(window.devicePixelRatio, 1.5);
+      renderer.setPixelRatio(pixelRatio);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
+      renderer.shadowMap.enabled = false;
       canvasDiv.current.appendChild(renderer.domElement);
 
       const camera = new THREE.PerspectiveCamera(14.5, aspect, 0.1, 1000);
@@ -46,6 +49,7 @@ const Scene = () => {
       let headBone: THREE.Object3D | null = null;
       let screenLight: any | null = null;
       let mixer: THREE.AnimationMixer;
+      let isAnimating = false;
 
       const clock = new THREE.Clock();
 
@@ -53,34 +57,53 @@ const Scene = () => {
       let progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
 
+      // Store references for cleanup
+      let resizeTimeout: number | undefined;
+      let onWindowResize: ((this: Window, ev: UIEvent) => any) | null = null;
+
       loadCharacter().then((gltf) => {
         if (gltf) {
           const animations = setAnimations(gltf);
           hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
           mixer = animations.mixer;
           let character = gltf.scene;
-          setChar(character);
           scene.add(character);
           headBone = character.getObjectByName("spine006") || null;
           screenLight = character.getObjectByName("screenlight") || null;
+
           progress.loaded().then(() => {
             setTimeout(() => {
               light.turnOnLights();
               animations.startIntro();
-            }, 2500);
+              isAnimating = true;
+            }, 2000);
           });
-          window.addEventListener("resize", () =>
-            handleResize(renderer, camera, canvasDiv, character)
-          );
+
+          // Define resize handler
+          onWindowResize = () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+              handleResize(renderer, camera, canvasDiv, character);
+            }, 250);
+          };
+          window.addEventListener("resize", onWindowResize);
         }
+      }).catch((error) => {
+        console.error("Failed to load character:", error);
       });
 
       let mouse = { x: 0, y: 0 },
         interpolation = { x: 0.1, y: 0.2 };
+      let lastMouseTime = 0;
 
       const onMouseMove = (event: MouseEvent) => {
-        handleMouseMove(event, (x, y) => (mouse = { x, y }));
+        const now = Date.now();
+        if (now - lastMouseTime > 16) {
+          handleMouseMove(event, (x, y) => (mouse = { x, y }));
+          lastMouseTime = now;
+        }
       };
+
       let debounce: number | undefined;
       const onTouchStart = (event: TouchEvent) => {
         const element = event.target as HTMLElement;
@@ -88,7 +111,7 @@ const Scene = () => {
           element?.addEventListener("touchmove", (e: TouchEvent) =>
             handleTouchMove(e, (x, y) => (mouse = { x, y }))
           );
-        }, 200);
+        }, 150);
       };
 
       const onTouchEnd = () => {
@@ -98,17 +121,17 @@ const Scene = () => {
         });
       };
 
-      document.addEventListener("mousemove", (event) => {
-        onMouseMove(event);
-      });
+      document.addEventListener("mousemove", onMouseMove);
       const landingDiv = document.getElementById("landingDiv");
       if (landingDiv) {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+
       const animate = () => {
         requestAnimationFrame(animate);
-        if (headBone) {
+
+        if (headBone && isAnimating) {
           handleHeadRotation(
             headBone,
             mouse.x,
@@ -119,31 +142,40 @@ const Scene = () => {
           );
           light.setPointLight(screenLight);
         }
+
         const delta = clock.getDelta();
-        if (mixer) {
+        if (mixer && isAnimating) {
           mixer.update(delta);
         }
+
         renderer.render(scene, camera);
       };
+
       animate();
+
       return () => {
         clearTimeout(debounce);
-        scene.clear();
-        renderer.dispose();
-        window.removeEventListener("resize", () =>
-          handleResize(renderer, camera, canvasDiv, character!)
-        );
-        if (canvasDiv.current) {
-          canvasDiv.current.removeChild(renderer.domElement);
-        }
+        clearTimeout(resizeTimeout);
+        document.removeEventListener("mousemove", onMouseMove);
+
         if (landingDiv) {
-          document.removeEventListener("mousemove", onMouseMove);
           landingDiv.removeEventListener("touchstart", onTouchStart);
           landingDiv.removeEventListener("touchend", onTouchEnd);
         }
+
+        if (onWindowResize) {
+          window.removeEventListener("resize", onWindowResize);
+        }
+
+        scene.clear();
+        renderer.dispose();
+
+        if (canvasDiv.current && canvasDiv.current.contains(renderer.domElement)) {
+          canvasDiv.current.removeChild(renderer.domElement);
+        }
       };
     }
-  }, []);
+  }, [setLoading]);
 
   return (
     <>

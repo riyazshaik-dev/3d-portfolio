@@ -10,28 +10,25 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Connect</h4>
             <p>
-              <a
-                href="https://www.linkedin.com/in/akashrmalhotra/"
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="disable"
-              >
-                LinkedIn — akashrmalhotra
+              <a href="mailto:riyazs38318@gmail.com" data-cursor="disable">
+                Email — riyazs38318@gmail.com
+              </a>
+            </p>
+            <p>
+              <a href="tel:+918179867387" data-cursor="disable">
+                Phone — +91-8179867387
               </a>
             </p>
             <h4>Education</h4>
+            <p>BCA (Bachelor of Computer Applications), CGPA: 7.6/10</p>
             <p>
-              PGPWE (MBA), Indian Institute of Management, Lucknow — 2021–2023
-            </p>
-            <p>
-              B.Tech Computer Science, Manav Rachna Educational Institutions —
-              2009–2013
+              National Degree College, Nandyal • Rayalaseema University, Kurnool — Expected 2026
             </p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
             <a
-              href="https://github.com/akashrmalhotra"
+              href="https://github.com/riyazshaik-dev"
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
@@ -40,7 +37,7 @@ const Contact = () => {
               GitHub <MdArrowOutward />
             </a>
             <a
-              href="https://www.linkedin.com/in/akashrmalhotra/"
+              href="https://linkedin.com/in/riyazulla-basha-shaik"
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
@@ -49,27 +46,27 @@ const Contact = () => {
               LinkedIn <MdArrowOutward />
             </a>
             <a
-              href="https://www.youtube.com/@Leftbraincoder"
+              href="https://twitter.com"
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
-              YouTube <MdArrowOutward />
+              Twitter <MdArrowOutward />
             </a>
             <a
-              href="https://www.instagram.com/leftbraincoder/"
+              href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
-              Instagram <MdArrowOutward />
+              Resume <MdArrowOutward />
             </a>
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Akash Malhotra</span>
+              Designed and Developed <br /> by <span>Riyazulla Basha</span>
             </h2>
             <h5>
               <MdCopyright /> 2026
