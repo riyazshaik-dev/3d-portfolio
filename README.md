@@ -1,176 +1,115 @@
-# 3D Portfolio Website
+# Riyazulla Basha Shaik - 3D Portfolio
 
-This repository contains the source code for a personal 3D portfolio built with React, TypeScript, Three.js, React Three Fiber, and GSAP. It includes animated page sections, a character scene, custom cursor interactions, and smooth transitions designed for a modern portfolio experience.
+Welcome to my personal 3D portfolio website. This portfolio showcases my skills, projects, and experience as an aspiring Full Stack Developer. It is built with modern web technologies and interactive 3D animations to provide an engaging user experience.
 
-Live site: [https://akashrmalhotra.netlify.app/](https://akashrmalhotra.netlify.app/)
+## 🌐 Live Portfolio
 
-![Portfolio Preview](public/images/preview1.png)
+https://riyazullashaik-3d-portfolio.vercel.app/
 
-## Table of Contents
+## 📌 About
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Available Scripts](#available-scripts)
-- [GSAP License Note](#gsap-license-note)
-- [Customization Guide](#customization-guide)
-- [Troubleshooting](#troubleshooting)
-- [Deployment](#deployment)
-- [License](#license)
+I am Riyazulla Basha Shaik, a Bachelor of Computer Applications (BCA) student from National Degree College, Nandyal. I am passionate about Full Stack Web Development and enjoy building responsive, user-friendly web applications using Python, Flask, JavaScript, React, and MySQL.
 
-## Features
+## ✨ Features
 
-- Responsive one-page portfolio layout with reusable section components.
-- 3D character scene rendering powered by React Three Fiber and Three.js.
-- GSAP-powered animations and transitions for interactive storytelling.
-- Custom cursor, hover interactions, and scroll-driven visual effects.
-- Organized component architecture with dedicated utilities and style modules.
+- Modern and responsive portfolio design
+- Interactive 3D animations using React Three Fiber and Three.js
+- Smooth page transitions with GSAP
+- Project showcase section
+- Skills and technology stack
+- Contact section with social links
+- Mobile-friendly interface
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-### Core
-
-- React 18
+### Frontend
+- React
 - TypeScript
 - Vite
+- HTML
+- CSS
+- JavaScript
 
-### Animation and 3D
-
-- GSAP + `@gsap/react`
+### 3D & Animation
 - Three.js
-- `@react-three/fiber`
-- `@react-three/drei`
-- `@react-three/postprocessing`
-- `@react-three/cannon`
-- `@react-three/rapier`
+- React Three Fiber
+- GSAP
+- React Drei
 
-### Supporting Libraries
+### Tools
+- Git
+- GitHub
+- Vercel
+- VS Code
 
-- `react-icons`
-- `react-fast-marquee`
-- `@vercel/analytics`
+## 🚀 Featured Projects
 
-## Project Structure
+### Smart Job Portal
+A full-stack job portal developed using Python, Flask, HTML, CSS, JavaScript, and MySQL.
 
-```text
-.
-├── public/                    # Static assets
-├── src/
-│   ├── assets/                # Local media/assets
-│   ├── components/
-│   │   ├── Character/         # 3D scene + character logic/utilities
-│   │   ├── styles/            # Section/component CSS files
-│   │   ├── About.tsx
-│   │   ├── Career.tsx
-│   │   ├── Contact.tsx
-│   │   ├── Landing.tsx
-│   │   ├── MainContainer.tsx  # Main page composition
-│   │   ├── Navbar.tsx
-│   │   ├── TechStack.tsx
-│   │   ├── WhatIDo.tsx
-│   │   └── Work.tsx
-│   ├── context/               # Global providers (loading state, etc.)
-│   ├── data/                  # Static data/content definitions
-│   ├── App.tsx
-│   └── main.tsx
-├── package.json
-└── vite.config.ts
+Features:
+- User Authentication
+- Recruiter Dashboard
+- Job Search
+- Resume Upload
+- Job Applications
+- Admin Panel
+
+GitHub Repository:
+https://github.com/riyazshaik-dev/Smart-Job-Portal
+
+Live Demo:
+https://smart-job-portal-kg5p.onrender.com
+
+---
+
+### Weather Forecast Application
+A Flask-based weather application that provides real-time weather information using weather APIs.
+
+---
+
+### Predictive Healthcare System
+Machine learning project for predicting diseases using patient symptoms.
+
+## 📂 Project Structure
+
+```
+public/
+src/
+components/
+assets/
+data/
+App.tsx
+main.tsx
+package.json
 ```
 
-## Getting Started
+## ⚙️ Installation
 
-### Prerequisites
+```bash
+git clone https://github.com/riyazshaik-dev/your-portfolio-repository.git
 
-- Node.js 18+ (recommended)
-- npm 9+ (or compatible)
+cd your-portfolio-repository
 
-### Installation
+npm install
 
-1. Clone the repository:
+npm run dev
+```
 
-   ```bash
-   git clone <your-repository-url>
-   cd 3d-portfolio
-   ```
+## 📫 Contact
 
-2. Install dependencies:
+Email:
+riyazs38318@gmail.com
 
-   ```bash
-   npm install
-   ```
+LinkedIn:
+https://www.linkedin.com/in/riyazulla-basha-shaik
 
-3. Start the local development server:
+GitHub:
+https://github.com/riyazshaik-dev
 
-   ```bash
-   npm run dev
-   ```
+Portfolio:
+https://riyazullashaik-3d-portfolio.vercel.app
 
-4. Open the URL shown in the terminal (typically `http://localhost:5173`).
+## 📄 License
 
-## Available Scripts
-
-- `npm run dev`  
-  Starts Vite dev server and exposes host for local network testing.
-
-- `npm run build`  
-  Type-checks and builds a production-ready bundle.
-
-- `npm run preview`  
-  Serves the production build locally for verification.
-
-- `npm run lint`  
-  Runs ESLint checks across the project.
-
-## GSAP License Note
-
-This project uses the standard `gsap` package, including bonus plugins now available in the core package.
-
-- Install dependencies with `npm install`.
-- If migrating from older setups, remove `gsap-trial` from your project.
-
-Read official installation guidance here: [GSAP Installation Docs](https://gsap.com/docs/v3/Installation/)
-
-## Customization Guide
-
-You can adapt this portfolio to your own profile by updating the following areas:
-
-- **Content sections**: Edit files in `src/components/` such as `About.tsx`, `Career.tsx`, `WhatIDo.tsx`, and `Work.tsx`.
-- **Data source**: Update static values in files under `src/data/`.
-- **Styling**: Modify component styles in `src/components/styles/` and global styles in `src/index.css` / `src/App.css`.
-- **3D scene behavior**: Adjust scene logic in `src/components/Character/` and related utilities.
-- **Animations**: Tweak GSAP utilities under `src/components/utils/`.
-
-## Troubleshooting
-
-- **Blank screen in development**  
-  Check browser console for module import errors and verify all dependencies are installed.
-
-- **3D performance issues on low-end devices**  
-  Reduce scene complexity and post-processing effects in the character/scene utilities.
-
-- **GSAP plugin errors**  
-  Ensure you have the correct plugin package and license configuration for your target environment.
-
-- **TypeScript build failures**  
-  Run `npm run build` and address reported type errors before deploying.
-
-## Deployment
-
-1. Create a production build:
-
-   ```bash
-   npm run build
-   ```
-
-2. Validate locally:
-
-   ```bash
-   npm run preview
-   ```
-
-3. Deploy the generated `dist/` folder to your hosting provider (for example Vercel, Netlify, or Cloudflare Pages).
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
+This project is licensed under the MIT License.
